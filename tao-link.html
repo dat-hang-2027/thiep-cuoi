@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tạo link mời</title>
+<style>body{font:17px/1.5 system-ui;max-width:640px;margin:auto;padding:24px;background:#f8efe0;color:#3c4120}textarea{width:100%;height:150px;font:inherit;padding:10px;box-sizing:border-box}li{margin:14px 0;overflow-wrap:anywhere}button{font:inherit;padding:4px 12px}ul{padding:0;list-style:none}</style></head><body>
+<h1>Tạo link mời riêng</h1><label for="ds">Mỗi dòng một khách. Bắt đầu bằng anh, chị, cô, chú, bác, em hoặc bạn để thiệp tự xưng hô đúng.</label>
+<textarea id="ds">Chị Hằng và Người thương
+Cô chú Tuấn</textarea><ul id="kq"></ul>
+<script src="khach.js"></script><script>
+const ds=document.getElementById('ds'),kq=document.getElementById('kq');
+const ve=()=>{kq.replaceChildren(...ds.value.split('\n').map(s=>s.trim()).filter(Boolean).map(k=>{const u=new URL('index.html',location.href);u.search=new URLSearchParams({k});if(location.protocol!=='file:')u.pathname=u.pathname.replace(/index\.html$/,'');
+const g=docKhach(u.search),li=document.createElement('li'),b=document.createElement('button'),a=document.createElement('a'),p=document.createElement('div');p.textContent=`${k}: “Hẹn ${g.x} ngày ${g.m} thành đôi!”`;a.href=u;a.textContent=u;b.textContent='Chép link';b.onclick=async()=>{try{await navigator.clipboard.writeText(u.href);b.textContent='Đã chép'}catch{b.textContent='Hãy chép tay'}};li.append(p,a,document.createElement('br'),b);return li}))};ds.oninput=ve;ve()</script></body></html>
